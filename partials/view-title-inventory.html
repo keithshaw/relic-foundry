@@ -1,0 +1,710 @@
+<!-- view-title-inventory.html -->
+<section class="rf-title-inventory" id="title-inventory">
+
+  <style>
+  /* ============================================================
+     Title Inventory (SCOPED)
+     - Everything lives under #title-inventory to avoid global CSS
+     ============================================================ */
+
+  #title-inventory {
+    /* local theme tokens (scoped, not :root) */
+    --bg: #040717;
+    --bg-2: #050918;
+    --accent-1: #29e0ff;
+    --accent-2: #ffb347;
+    --accent-3: #9d6bff;
+    --good: #35e39b;
+    --bad: #ff4f6a;
+
+    --main-surface: #050716;
+    --layer-surface: rgba(6, 11, 30, 0.96);
+    --border-subtle: hsla(0, 0%, 100%, 0.08);
+    --border-strong: rgba(186, 204, 255, 0.65);
+
+    --glow-soft: rgba(121, 210, 255, 0.25);
+    --glow-strong: rgba(149, 246, 255, 0.95);
+
+    --chip-text-muted: rgba(212, 224, 255, 0.78);
+    --chip-text-strong: #fff;
+
+    --font-ui: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+    --radius-pill: 999px;
+    --radius-card: 18px;
+
+    --shadow-soft: 0 0 0 1px hsla(0, 0%, 100%, 0.02), 0 18px 40px rgba(0, 0, 0, 0.78);
+    --shadow-dark: 0 16px 32px rgba(0, 0, 0, 0.98);
+
+    --transition-fast: 150ms ease-out;
+    --transition-med: 260ms ease-out;
+
+    /* “pixel” scale */
+    --px: clamp(3px, 0.55vw, 6px);
+
+    /* frame colors */
+    --frame-outer: #2b0042;
+    --frame-inner: #07c7c9;
+    --frame-mid: #0b2c57;
+
+    /* layout safety */
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden; /* clip if you prefer */
+    font-family: var(--font-ui);
+    color: var(--chip-text-strong);
+  }
+
+  #title-inventory,
+  #title-inventory * {
+    box-sizing: border-box;
+    min-width: 0; /* IMPORTANT for grids inside constrained cards */
+  }
+
+  /* reset buttons inside this component only */
+  #title-inventory button {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    border: 0;
+    background: none;
+    padding: 0;
+    appearance: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* wrapper class on your section */
+  #title-inventory.rf-title-inventory {
+    padding: 14px;
+  }
+
+  /* ============================================================
+     Outer shell + frame (must NOT overflow the title card)
+     ============================================================ */
+  #title-inventory .inv-shell {
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+    border-radius: 16px;
+    background:
+      radial-gradient(1200px 380px at 30% 10%, rgba(41, 224, 255, 0.10), transparent 55%),
+      radial-gradient(900px 420px at 80% 25%, rgba(157, 107, 255, 0.10), transparent 60%),
+      linear-gradient(180deg, rgba(6, 11, 30, 0.92), rgba(5, 7, 22, 0.98));
+    box-shadow: var(--shadow-soft);
+    padding: 14px;
+    border: 1px solid var(--border-subtle);
+  }
+
+  #title-inventory .inv-frame {
+    border-radius: 14px;
+    background: rgba(0, 0, 0, 0.35);
+    box-shadow:
+      0 0 0 2px rgba(0, 0, 0, 0.65) inset,
+      0 0 0 2px rgba(157, 107, 255, 0.25),
+      0 18px 45px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+  }
+
+  #title-inventory .inv-inner {
+    background: linear-gradient(180deg, rgba(11, 44, 87, 0.45), rgba(2, 4, 12, 0.65));
+    padding: 10px;
+  }
+
+  /* ============================================================
+     Top grid: info | actions | equip
+     ============================================================ */
+  #title-inventory .inv-top {
+    display: grid;
+    grid-template-columns: 1.15fr 1.1fr 1.1fr;
+    gap: 10px;
+    align-items: stretch;
+  }
+
+  /* Panels */
+  #title-inventory .info-panel,
+  #title-inventory .action-panel,
+  #title-inventory .equip-panel {
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.35);
+    border: 3px solid var(--frame-mid);
+    padding: 10px;
+    display: grid;
+    gap: 10px;
+  }
+
+  /* INFO */
+  #title-inventory .info-panel {
+    gap: 8px;
+    min-height: calc(var(--px) * 8 * 2.2);
+  }
+
+  #title-inventory .info-title {
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 12px;
+    color: var(--chip-text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  #title-inventory .info-title .mode {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 4px 8px;
+    border-radius: var(--radius-pill);
+    background: rgba(0, 0, 0, 0.25);
+    white-space: nowrap;
+  }
+
+  #title-inventory .info-row {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px;
+    align-items: center;
+  }
+
+  #title-inventory .info-icon {
+    width: calc(var(--px) * 8 * 2);
+    height: calc(var(--px) * 8 * 2);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.35);
+    border: 2px solid rgba(255, 255, 255, 0.14);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    flex: 0 0 auto;
+  }
+
+  #title-inventory .info-meta {
+    display: grid;
+    gap: 6px;
+  }
+
+  #title-inventory .info-name {
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  #title-inventory .info-desc {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.78);
+    line-height: 1.35;
+  }
+
+  #title-inventory .info-stats {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.80);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  #title-inventory .stat-pill {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(0, 0, 0, 0.25);
+    padding: 1px 6px;
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+  }
+
+  /* ACTIONS */
+  #title-inventory .action-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  #title-inventory .inv-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(0, 0, 0, 0.25);
+    color: rgba(255, 255, 255, 0.92);
+    border-radius: 10px;
+    padding: 10px 10px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: 11px;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      transform var(--transition-fast),
+      border-color var(--transition-fast),
+      box-shadow var(--transition-fast);
+
+  }
+
+  #title-inventory .inv-btn:hover {
+    transform: translateY(-1px);
+    border-color: rgba(157, 107, 255, 0.55);
+    box-shadow: 0 0 0 2px rgba(157, 107, 255, 0.18) inset, 0 10px 20px rgba(0, 0, 0, 0.45);
+  }
+
+  #title-inventory .inv-btn:active {
+    transform: translateY(0px);
+  }
+
+  #title-inventory .inv-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  #title-inventory .inv-btn.danger {
+    border-color: rgba(255, 79, 106, 0.35);
+  }
+
+  #title-inventory .inv-btn.danger:hover {
+    border-color: rgba(255, 79, 106, 0.75);
+    box-shadow: 0 0 0 2px rgba(255, 79, 106, 0.15) inset, 0 10px 20px rgba(0, 0, 0, 0.45);
+  }
+
+  /* EQUIP */
+  #title-inventory .equip-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  #title-inventory .equip-slot {
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.25);
+    border: 2px solid rgba(255, 255, 255, 0.14);
+    padding: 8px;
+    display: grid;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      transform var(--transition-fast),
+      border-color var(--transition-fast),
+      box-shadow var(--transition-fast);
+  }
+
+  #title-inventory .equip-slot:hover {
+    transform: translateY(-1px);
+    border-color: rgba(41, 224, 255, 0.45);
+    box-shadow: 0 0 0 1px rgba(41, 224, 255, 0.20), 0 10px 20px rgba(0, 0, 0, 0.45);
+  }
+
+  #title-inventory .equip-slot.is-armed {
+    border-color: rgba(41, 224, 255, 0.75);
+    box-shadow: 0 0 0 2px rgba(41, 224, 255, 0.25) inset, 0 0 18px rgba(41, 224, 255, 0.18);
+  }
+
+  #title-inventory .equip-slot.is-locked {
+    opacity: 0.78;
+    cursor: not-allowed;
+    border-color: rgba(255, 255, 255, 0.10);
+  }
+
+  #title-inventory .equip-slot.is-locked:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  #title-inventory .equip-slot-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  #title-inventory .equip-slot-label {
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  #title-inventory .equip-slot-req {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.60);
+    white-space: nowrap;
+  }
+
+  #title-inventory .equip-slot-body {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px;
+    align-items: center;
+    min-height: calc(var(--px) * 8 * 2);
+  }
+
+  #title-inventory .equip-name {
+    font-weight: 900;
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  #title-inventory .equip-sub {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.70);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* pixel icons (JS renders children divs) */
+  #title-inventory .px-icon.big {
+    width: calc(var(--px) * 8 * 2);
+    height: calc(var(--px) * 8 * 2);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.35);
+    border: 2px solid rgba(255, 255, 255, 0.14);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+
+  #title-inventory .px-icon.small {
+    width: calc(var(--px) * 4 * 2);
+    height: calc(var(--px) * 4 * 2);
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+
+  /* ============================================================
+     Bottom inventory grid (desktop = fixed grid, mobile = scroll)
+     ============================================================ */
+  #title-inventory .inv-bottom {
+    margin-top: 10px;
+    border-radius: 10px;
+    border: 4px solid var(--frame-outer);
+    background: rgba(0, 0, 0, 0.35);
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.6) inset;
+    overflow: hidden; /* containment */
+  }
+
+  #title-inventory .inv-bottom-inner {
+    padding: 10px;
+    background: linear-gradient(180deg, rgba(4, 7, 23, 0.55), rgba(0, 0, 0, 0.35));
+    overflow: hidden; /* containment */
+  }
+
+  #title-inventory .inv-grid {
+    display: grid;
+    grid-template-columns: repeat(14, max-content);
+    gap: calc(var(--px) * 1.15);
+    justify-content: start;
+    align-items: start;
+    max-width: 100%;
+  }
+
+  #title-inventory .inv-cell {
+    width: calc(var(--px) * 4 * 2);
+    height: calc(var(--px) * 4 * 2);
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(0, 0, 0, 0.22);
+    cursor: pointer;
+    position: relative;
+    user-select: none;
+    display: grid;
+    place-items: center;
+    transition:
+      transform var(--transition-fast),
+      border-color var(--transition-fast),
+      box-shadow var(--transition-fast),
+      filter var(--transition-fast);
+  }
+
+  #title-inventory .inv-cell:hover {
+    transform: translateY(-1px);
+    border-color: rgba(41, 224, 255, 0.55);
+    box-shadow: 0 0 0 1px rgba(41, 224, 255, 0.20), 0 10px 18px rgba(0, 0, 0, 0.40);
+    filter: brightness(1.08);
+  }
+
+  #title-inventory .inv-cell.is-empty {
+    opacity: 0.75;
+    cursor: default;
+  }
+
+  #title-inventory .inv-cell.is-empty:hover {
+    transform: none;
+    box-shadow: none;
+    filter: none;
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+
+  #title-inventory .inv-cell.is-selected {
+    border-color: rgba(157, 107, 255, 0.90);
+    box-shadow: 0 0 0 2px rgba(157, 107, 255, 0.25) inset, 0 0 16px rgba(157, 107, 255, 0.20);
+  }
+
+  #title-inventory .rarity-led {
+    position: absolute;
+    right: 3px;
+    top: 3px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.12);
+  }
+
+  /* ============================================================
+     Responsive (mobile / narrow title card)
+     ============================================================ */
+  @media (max-width: 560px) {
+    #title-inventory.rf-title-inventory { padding: 0px; }
+
+    #title-inventory .inv-shell { padding: 0px; }
+    #title-inventory .inv-inner { padding: 0px; }
+
+    /* stack panels like your mock */
+    #title-inventory .inv-top {
+      grid-template-columns: 1fr;
+    }
+
+    /* keep buttons from feeling cramped */
+    #title-inventory .action-grid {
+      grid-template-columns: 1fr; /* mock-style stacked buttons on mobile */
+      gap: 8px;
+    }
+
+    /* key fix: grid scroll instead of widening the whole card */
+    #title-inventory .inv-grid {
+      grid-auto-flow: column;
+      grid-auto-columns: max-content;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 6px;
+    }
+  }
+
+  /* slightly wider phones / small tablet: allow 2-col actions again */
+  @media (min-width: 561px) and (max-width: 760px) {
+    #title-inventory .inv-top {
+      grid-template-columns: 1fr;
+    }
+    #title-inventory .action-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  /* ============================================================
+   Inventory grid width fix (append-safe)
+   ============================================================ */
+
+#title-inventory{
+  --inv-cell: calc(var(--px) * 4 * 2);
+  --inv-gap:  calc(var(--px) * 1.15);
+}
+
+#title-inventory .inv-grid{
+  display: grid;
+  gap: var(--inv-gap);
+  justify-content: start;
+  align-items: start;
+  max-width: 100%;
+  grid-template-columns: repeat(14, var(--inv-cell));
+}
+
+#title-inventory .inv-cell{
+  width: var(--inv-cell);
+  height: var(--inv-cell);
+}
+
+@media (max-width: 560px){
+  #title-inventory .inv-grid{
+    grid-auto-flow: row;
+    overflow-x: hidden;
+    grid-template-columns: repeat(auto-fit, var(--inv-cell));
+  }
+}
+
+@media (max-width: 420px){
+  #title-inventory{
+    --px: clamp(2px, 0.9vw, 5px);
+  }
+}
+/* ============================================================
+   Actions: 2 × 2 grid + compact vertical buttons
+   ============================================================ */
+
+#title-inventory .action-grid{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); /* 2x2 */
+  gap: 6px;
+}
+
+#title-inventory .inv-btn{
+  padding: 6px 10px;   /* tighter vertically */
+  min-height: 12px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  border-radius: 9px;
+}
+/* ============================================================
+   Permanently disable non-delete actions (SELL / CRAFT / RESKIN)
+   ============================================================ */
+
+#title-inventory #btnAction1,
+#title-inventory #btnAction2,
+#title-inventory #btnAction3{
+  pointer-events: none;          /* cannot click */
+  opacity: 0.38;                 /* visually disabled */
+  cursor: not-allowed;
+
+  background: rgba(0,0,0,0.18);
+  border-color: rgba(255,255,255,0.10);
+  box-shadow: none;
+  transform: none;
+  filter: grayscale(0.35);
+}
+
+/* prevent hover / active states from re-enabling visuals */
+#title-inventory #btnAction1:hover,
+#title-inventory #btnAction2:hover,
+#title-inventory #btnAction3:hover,
+#title-inventory #btnAction1:active,
+#title-inventory #btnAction2:active,
+#title-inventory #btnAction3:active{
+  transform: none;
+  border-color: rgba(255,255,255,0.10);
+  box-shadow: none;
+}
+/* ============================================================
+   ICON SIZING — SINGLE SOURCE OF TRUTH (keep only this)
+   ============================================================ */
+
+/* wrapper sizes */
+#title-inventory .px-icon.small { width: 24px; height: 24px; }
+#title-inventory .px-icon.big   { width: 40px; height: 40px; }
+#title-inventory #infoIcon      { width: 64px; height: 64px; }
+
+/* wrapper behavior */
+#title-inventory .px-icon.small,
+#title-inventory .px-icon.big,
+#title-inventory #infoIcon {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+/* the renderer’s canvas must fill wrapper */
+#title-inventory canvas.item-icon-canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  image-rendering: pixelated;
+}
+/* === ICON SIZING: single source of truth === */
+#title-inventory .inv-cell { width: 36px; height: 36px; }
+
+#title-inventory .inv-cell .px-icon.small {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+#title-inventory .px-icon.big { width: 40px; height: 40px; overflow: hidden; display:grid; place-items:center; }
+#title-inventory #infoIcon    { width: 64px; height: 64px; overflow: hidden; display:grid; place-items:center; }
+
+/* canvas must fill its wrapper */
+#title-inventory canvas.item-icon-canvas{
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  image-rendering: pixelated;
+}
+/* ============================================================
+   ICON ORIGIN BIAS (nudge up + left)
+   ============================================================ */
+
+#title-inventory .px-icon.small canvas.item-icon-canvas,
+#title-inventory .px-icon.big   canvas.item-icon-canvas,
+#title-inventory #infoIcon      canvas.item-icon-canvas {
+  /* anchor top-left instead of center */
+  inset: 0;
+  transform: translate(0px, -8px);
+}
+#title-inventory #btnDelete.is-confirm {
+  border-color: rgba(255,79,106,0.85);
+  box-shadow: 0 0 0 2px rgba(255,79,106,0.18) inset, 0 10px 20px rgba(0,0,0,0.45);
+}
+
+
+</style>
+
+
+  <div class="inv-shell">
+    <div class="inv-frame">
+      <div class="inv-inner">
+
+        <div class="inv-top">
+          <!-- INFO -->
+          <div class="info-panel" id="infoPanel">
+            <div class="info-title">
+              <span class="mode" id="equipModePill">Mode: Inspect</span>
+            </div>
+
+            <div class="info-row">
+              <div class="info-icon">
+                <div class="px-icon big" id="infoIcon"></div>
+              </div>
+
+              <div class="info-meta">
+                <div class="info-name" id="infoName"></div>
+                <div class="info-desc" id="infoDesc"></div>
+                <div class="info-stats" id="infoStats"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ACTIONS (middle block) -->
+          <div class="action-panel">
+            <div class="action-grid">
+              <button class="inv-btn" id="btnAction1" type="button">SELL</button>
+              <button class="inv-btn" id="btnAction2" type="button">CRAFT</button>
+              <button class="inv-btn" id="btnAction3" type="button">RESKIN</button>
+              <button class="inv-btn danger" id="btnDelete" type="button">Delete</button>
+            </div>
+          </div>
+
+          <!-- EQUIP -->
+          <div class="equip-panel">
+
+            <div class="equip-grid" id="equipGrid">
+              <!-- JS fills -->
+            </div>
+          </div>
+        </div>
+
+        <!-- BOTTOM GRID -->
+        <div class="inv-bottom">
+          <div class="inv-bottom-inner">
+            <div class="grid-title">
+            </div>
+
+            <div class="inv-grid" id="invGrid"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,61 @@
+DONE:
+	Title View:
+		Make a toggle to lock in keeper item 
+		Ascending over Depth 50 unlocks title inventory 4 slots on title view 
+			select one to take with you auto protected and locked 
+			pick an additional at the end of your runs or none. 
+			If an item is picked on a run and your title inventory is full one must be discarded.
+			You click on the item(s) you want and are allowed to take with you (1 for now)
+			then you continue your run
+			the select is only shown after ascension until and item is selected and the run continued
+			the last time take is auto selected as a default and backup
+			when taken, that item cant be scrapped, or left behind on ascension it automatically comes back to the title inventory 
+			each item taken back is replicated there in its state 
+			we wanna build up a lil item inventory as we do more runs
+			when the inventory is open, you can view all the deets and select what comes with
+			if youre on title mid run you can see a little ghost inventory but cant change anything it just shows what you brought with you etc. 
+				60 8
+		70 12
+		80 16
+		90 20
+		100 24
+		Meta shop implementation
+			- lock in starting options and costs and descriptions
+			- wire purchases to take ascension shards
+			- wire shards to save around shop stuff 
+			- wire the purchased nodes to save
+			- wire the bonuses into the game and make sure they load properly 
+			- add wire and plan respect of shop with asc shards
+			- shoc c spent
+			- dial view
+		Does speed work?  
+
+		Make double tapping not zoom in 
+
+		Format xp gained form dueles to k m b t
+		Convert total and wins to win percentage 
+		make bosses give 10% of a level in echo xp 
+
+		Remove skill tree bonuses header from duel screen
+		Remove active text entirely and bonuses word also “mult” if you can
+
+		Make orbs k m b topbar
+		Shop discount paragon to roll speed 
+		Make rollspeed paragon up to 2x as fast from paragon so like 2% per level 
+	Skills:
+		Meta perk make the xp paragon more strong not xp in general
+		update descriptions of skills
+		Consider paragon thresholds
+			Forge view:
+		fix orb Reward display to be accurate 
+		Also make bosses a little easier so they force you to level and then give rewards. 
+
+
+ - Delete item needs confirm 
+ - So does clear save
+	-When you get roll speed paragon you have tk stop and start rolling for it tl work 
+	
+
+	Auto scrap 
+
+Duel tab to delve 

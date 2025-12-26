@@ -1,0 +1,753 @@
+<section class="rf-view" id="view-metashop">
+  <div class="rf-view-inner metashop">
+
+    <!-- HEADER -->
+    <header class="metashop-header card">
+      <div class="metashop-header-main">
+        <h2 class="metashop-title">Ascension Shop</h2>
+        <p class="metashop-subtitle">
+          Ascension upgrades are <strong>account-wide</strong> and persist across all runs.
+          Costs scale sharply at higher ranks, so big power spikes come with big shard sinks.
+        </p>
+      </div>
+
+      <div class="metashop-header-right">
+        <!-- Shards / spent bars -->
+        <div class="metashop-pill-row">
+          <div class="metashop-pill metashop-pill--total">
+            <span class="pill-label">Ascension Shards</span>
+            <span class="pill-value" id="meta-total">0</span>
+          </div>
+          <div class="metashop-pill metashop-pill--spent">
+            <span class="pill-label">Spent</span>
+            <span class="pill-value" id="meta-spent">0</span>
+          </div>
+        </div>
+
+        <!-- Back to title -->
+        <button
+          type="button"
+          class="btn-ghost btn-sm metashop-back"
+          id="btn-to-title"
+        >
+          ← Back to Title
+        </button>
+      </div>
+    </header>
+
+    <!-- UPGRADE GRID -->
+    <section class="metashop-grid">
+      <!-- =====================
+           MORE ROLLS
+           ===================== -->
+      <article
+        class="card metashop-card"
+        data-upgrade-id="meta-rolls-1"
+        data-max-rank="5"
+      >
+        <div class="metashop-card-top">
+          <header class="metashop-card-header">
+            <h3 class="metashop-card-title">Deep Pockets</h3>
+            <span class="metashop-tag metashop-tag-econ">Economy</span>
+          </header>
+          <p class="metashop-card-text">
+            Increase starting rolls at the beginning of each run.
+            <small>
+              Rank 1: +10 rolls (cost 1 shard)<br />
+              Rank 2: +100 rolls (cost 10 shards)<br />
+              Rank 3: +1,000 rolls (cost 100 shards)<br />
+              Rank 4: +10,000 rolls (cost 1,000 shards)<br />
+              Rank 5: +100,000 rolls (cost 10,000 shards)
+            </small>
+          </p>
+        </div>
+
+        <div class="metashop-card-body">
+          <ul class="metashop-card-meta">
+            <li>
+              Rank
+              <span class="meta-rank" data-rank="0">0 / 5</span>
+            </li>
+            <li>
+              Cost
+              <span class="meta-cost" data-cost="1">1 shard</span>
+            </li>
+          </ul>
+
+          <!-- Bonus line -->
+          <div class="metashop-card-bonus" data-bonus-kind="rolls">
+            <span class="bonus-label">Bonus</span>
+            <span class="bonus-value" data-bonus-value="+0 rolls">+0 rolls</span>
+          </div>
+
+          <button
+            type="button"
+            class="btn-primary metashop-buy"
+            data-upgrade-id="meta-rolls-1"
+          >
+            Buy Rank
+          </button>
+        </div>
+      </article>
+
+      <!-- =====================
+           ROLL SPEED
+           ===================== -->
+      <article
+        class="card metashop-card"
+        data-upgrade-id="meta-rolls-2"
+        data-max-rank="5"
+      >
+        <div class="metashop-card-top">
+          <header class="metashop-card-header">
+            <h3 class="metashop-card-title">Temporal Momentum</h3>
+            <span class="metashop-tag metashop-tag-econ">Economy</span>
+          </header>
+          <p class="metashop-card-text">
+            Permanently increase roll animation speed and QoL.
+            <small>
+              Rank 1: +1% roll speed (cost 1 shard)<br />
+              Rank 2: +5% roll speed (cost 10 shards)<br />
+              Rank 3: +10% roll speed (cost 100 shards)<br />
+              Rank 4: +50% roll speed (cost 1,000 shards)<br />
+              Rank 5: +100% roll speed (cost 10,000 shards)
+            </small>
+          </p>
+        </div>
+
+        <div class="metashop-card-body">
+          <ul class="metashop-card-meta">
+            <li>
+              Rank
+              <span class="meta-rank" data-rank="0">0 / 5</span>
+            </li>
+            <li>
+              Cost
+              <span class="meta-cost" data-cost="1">1 shard</span>
+            </li>
+          </ul>
+
+          <div class="metashop-card-bonus" data-bonus-kind="speed">
+            <span class="bonus-label">Bonus</span>
+            <span class="bonus-value" data-bonus-value="+0%">+0% roll speed</span>
+          </div>
+
+          <button
+            type="button"
+            class="btn-primary metashop-buy"
+            data-upgrade-id="meta-rolls-2"
+          >
+            Buy Rank
+          </button>
+        </div>
+      </article>
+
+      <!-- =====================
+           ECHO XP GAINED
+           ===================== -->
+      <article
+        class="card metashop-card"
+        data-upgrade-id="meta-rolls-3"
+        data-max-rank="5"
+      >
+        <div class="metashop-card-top">
+          <header class="metashop-card-header">
+            <h3 class="metashop-card-title">Echo Overclock</h3>
+            <span class="metashop-tag metashop-tag-prog">Progression</span>
+          </header>
+          <p class="metashop-card-text">
+            Boost Echo XP gained from Veteran Paragon.
+            <small>
+              Rank 1: +1% Echo XP (cost 1 shard)<br />
+              Rank 2: +10% Echo XP (cost 10 shards)<br />
+              Rank 3: +50% Echo XP (cost 100 shards)<br />
+              Rank 4: +100% Echo XP (cost 1,000 shards)<br />
+              Rank 5: +1,000% Echo XP (cost 10,000 shards)
+            </small>
+          </p>
+        </div>
+
+        <div class="metashop-card-body">
+          <ul class="metashop-card-meta">
+            <li>
+              Rank
+              <span class="meta-rank" data-rank="0">0 / 5</span>
+            </li>
+            <li>
+              Cost
+              <span class="meta-cost" data-cost="1">1 shard</span>
+            </li>
+          </ul>
+
+          <div class="metashop-card-bonus" data-bonus-kind="xp">
+            <span class="bonus-label">Bonus</span>
+            <span class="bonus-value" data-bonus-value="+0%">+0% Echo XP</span>
+          </div>
+
+          <button
+            type="button"
+            class="btn-primary metashop-buy"
+            data-upgrade-id="meta-rolls-3"
+          >
+            Buy Rank
+          </button>
+        </div>
+      </article>
+
+
+      <!-- =====================
+     DEEP DIVER
+     ===================== -->
+<article
+  class="card metashop-card"
+  data-upgrade-id="meta-shards-deep"
+  data-max-rank="5"
+>
+  <div class="metashop-card-top">
+    <header class="metashop-card-header">
+      <h3 class="metashop-card-title">Deep Diver</h3>
+      <span class="metashop-tag metashop-tag-prog">Progression</span>
+    </header>
+
+    <p class="metashop-card-text">
+      Earn bonus Ascension Shards for pushing deep into a run.
+      <small>
+        Rank 1: +1 shard per 5 depths above 25 (cost 1 shard)<br />
+        Rank 2: +1 shard per 4 depths above 25 (cost 10 shards)<br />
+        Rank 3: +1 shard per 3 depths above 25 (cost 100 shards)<br />
+        Rank 4: +1 shard per 2 depths above 25 (cost 1,000 shards)<br />
+        Rank 5: +1 shard per depth above 25 (cost 10,000 shards)
+      </small>
+    </p>
+  </div>
+
+  <div class="metashop-card-body">
+    <ul class="metashop-card-meta">
+      <li>
+        Rank
+        <span class="meta-rank" data-rank="0">0 / 5</span>
+      </li>
+      <li>
+        Cost
+        <span class="meta-cost" data-cost="1">1 shard</span>
+      </li>
+    </ul>
+
+    <div class="metashop-card-bonus" data-bonus-kind="shards-deep">
+      <span class="bonus-label">Bonus</span>
+      <span class="bonus-value" data-bonus-value="+0 shards">+0 shards</span>
+    </div>
+
+    <button
+      type="button"
+      class="btn-primary metashop-buy"
+      data-upgrade-id="meta-shards-deep"
+    >
+      Buy Rank
+    </button>
+  </div>
+</article>
+
+    </section>
+  </div>
+</section>
+
+<style>
+:root {
+  --bg: #040717;
+  --bg-2: #050918;
+  --accent-1: #29e0ff;
+  --accent-2: #ffb347;
+  --accent-3: #9d6bff;
+  --good: #35e39b;
+  --bad: #ff4f6a;
+  --main-surface: #050716;
+  --layer-surface: rgba(6, 11, 30, 0.96);
+  --border-subtle: hsla(0, 0%, 100%, 0.08);
+  --border-strong: rgba(186, 204, 255, 0.65);
+  --glow-soft: rgba(121, 210, 255, 0.25);
+  --glow-strong: rgba(149, 246, 255, 0.95);
+  --chip-text-muted: rgba(212, 224, 255, 0.78);
+  --chip-text-strong: #fff;
+  --font-ui: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Segoe UI", sans-serif;
+  --radius-pill: 999px;
+  --radius-card: 18px;
+  --shadow-soft: 0 0 0 1px hsla(0, 0%, 100%, 0.02),
+    0 18px 40px rgba(0, 0, 0, 0.78);
+  --shadow-dark: 0 16px 32px rgba(0, 0, 0, 0.98);
+  --transition-fast: 150ms ease-out;
+  --transition-med: 260ms ease-out;
+  --chip-depth-accent: #aeb8ff;
+  --chip-depth-glow: rgba(174, 184, 255, 0.9);
+  --chip-rolls-accent: #2fe4a6;
+  --chip-rolls-glow: rgba(47, 228, 166, 0.95);
+  --chip-echo-accent: #d493ff;
+  --chip-echo-glow: rgba(212, 147, 255, 0.95);
+  --chip-orbs-accent: #ffb347;
+  --chip-orbs-glow: rgba(255, 179, 71, 0.95);
+  --chip-charge-accent: #29e0ff;
+  --chip-charge-glow: rgba(41, 224, 255, 0.95);
+  --chip-stats-accent: #8fd5ff;
+  --chip-stats-glow: rgba(143, 213, 255, 0.95);
+  --chip-glow: var(--chip-depth-glow);
+}
+
+/* ================================
+   METASHOP – SCOPED TO THIS VIEW
+   ================================ */
+
+#view-metashop {
+  font-family: var(--font-ui);
+  color: var(--chip-text-strong);
+}
+
+/* full-screen-ish canvas */
+#view-metashop .rf-view-inner.metashop {
+  min-height: 100vh;
+  padding: 1.75rem 1.5rem 3.5rem;
+  margin: 0 auto;
+  max-width: 1120px;
+  background:
+    radial-gradient(circle at top, #18254f 0, #050716 45%, #02030a 100%);
+  box-shadow: var(--shadow-dark);
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* If you add body.rf-fullscreen-view in JS, hide top/bottom bars */
+.rf-fullscreen-view .rf-topbar,
+.rf-fullscreen-view .rf-bottom-nav {
+  display: none;
+}
+
+/* Generic card shell inside metashop */
+#view-metashop .card {
+  border-radius: var(--radius-card);
+  background: var(--layer-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-soft);
+}
+
+/* ========================
+   HEADER
+   ======================== */
+
+#view-metashop .metashop-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.5rem 1.75rem;
+  background:
+    radial-gradient(circle at top left, rgba(41, 224, 255, 0.5), transparent 55%),
+    radial-gradient(circle at top right, rgba(157, 107, 255, 0.45), transparent 55%),
+    radial-gradient(circle at bottom, rgba(9, 8, 30, 0.96), rgba(3, 4, 18, 0.98));
+  border-radius: 26px;
+  border: 1px solid var(--border-strong);
+}
+
+#view-metashop .metashop-header-main {
+  max-width: 60ch;
+}
+
+#view-metashop .metashop-title {
+  margin: 0 0 0.35rem;
+  font-size: 1.5rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+#view-metashop .metashop-subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--chip-text-muted);
+}
+
+#view-metashop .metashop-subtitle strong {
+  color: var(--accent-1);
+}
+
+#view-metashop .metashop-header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.7rem;
+}
+
+/* pills row */
+
+#view-metashop .metashop-pill-row {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+#view-metashop .metashop-pill {
+  min-width: 150px;
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius-pill);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.08), transparent 60%),
+    rgba(4, 7, 23, 0.96);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.85);
+}
+
+#view-metashop .metashop-pill--total {
+  background:
+    linear-gradient(120deg, rgba(41, 224, 255, 0.35), rgba(157, 107, 255, 0.35)),
+    rgba(4, 7, 23, 0.96);
+  border-color: rgba(186, 204, 255, 0.9);
+}
+
+#view-metashop .metashop-pill--spent {
+  background:
+    linear-gradient(120deg, rgba(255, 179, 71, 0.4), rgba(157, 107, 255, 0.2)),
+    rgba(4, 7, 23, 0.96);
+  border-color: rgba(255, 179, 71, 0.9);
+}
+
+#view-metashop .pill-label {
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  font-size: 0.68rem;
+  color: var(--chip-text-muted);
+}
+
+#view-metashop .pill-value {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* back button – reuse RF buttons but tighten */
+
+#view-metashop .metashop-back.btn-ghost.btn-sm {
+  border-radius: var(--radius-pill);
+  padding: 0.35rem 0.85rem;
+  font-size: 0.78rem;
+  border: 1px solid var(--border-strong);
+  color: var(--chip-text-strong);
+  background: rgba(4, 7, 23, 0.85);
+  transition: background var(--transition-fast), transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+#view-metashop .metashop-back.btn-ghost.btn-sm:hover {
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.8);
+}
+
+/* Override primary button inside this view */
+
+#view-metashop .btn-primary {
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 0.55rem 1.1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  background-image: linear-gradient(
+    120deg,
+    var(--accent-1),
+    var(--accent-3),
+    var(--accent-2)
+  );
+  color: #02030a;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.85);
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+    filter var(--transition-fast), opacity var(--transition-fast);
+}
+
+#view-metashop .btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.95);
+  filter: saturate(1.1);
+}
+
+#view-metashop .btn-primary:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.9);
+}
+
+/* ========================
+   GRID
+   ======================== */
+
+#view-metashop .metashop-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+@media (min-width: 880px) {
+  #view-metashop .metashop-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ========================
+   CARDS
+   ======================== */
+
+#view-metashop .metashop-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  background:
+    radial-gradient(circle at top left, rgba(41, 224, 255, 0.25), transparent 60%),
+    radial-gradient(circle at top right, rgba(157, 107, 255, 0.2), transparent 60%),
+    var(--layer-surface);
+}
+
+/* top band gradient */
+#view-metashop .metashop-card-top {
+  padding: 0.95rem 1.1rem 0.85rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background:
+    linear-gradient(120deg, rgba(41, 224, 255, 0.22), rgba(157, 107, 255, 0.24),
+      rgba(255, 179, 71, 0.28));
+}
+
+#view-metashop .metashop-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+#view-metashop .metashop-card-title {
+  margin: 0;
+  font-size: 0.9rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+#view-metashop .metashop-tag {
+  padding: 0.18rem 0.6rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.28), transparent 60%),
+    rgba(5, 8, 25, 0.92);
+  color: var(--chip-text-muted);
+}
+
+#view-metashop .metashop-tag-econ {
+  border-color: rgba(47, 228, 166, 0.8);
+  box-shadow: 0 0 16px rgba(47, 228, 166, 0.45);
+}
+
+#view-metashop .metashop-tag-prog {
+  border-color: rgba(255, 179, 71, 0.9);
+  box-shadow: 0 0 16px rgba(255, 179, 71, 0.5);
+}
+
+#view-metashop .metashop-card-text {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--chip-text-strong);
+}
+
+#view-metashop .metashop-card-text small {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.73rem;
+  line-height: 1.4;
+  color: var(--chip-text-muted);
+}
+
+/* bottom body */
+
+#view-metashop .metashop-card-body {
+  padding: 0.75rem 1.1rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  background: radial-gradient(circle at bottom, #050918, #02030a 70%);
+}
+
+/* rank / cost row */
+
+#view-metashop .metashop-card-meta {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.78rem;
+  color: var(--chip-text-muted);
+}
+
+#view-metashop .metashop-card-meta li {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+#view-metashop .meta-rank {
+  font-weight: 600;
+  color: var(--chip-text-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+/* cost pill */
+
+#view-metashop .meta-cost {
+  padding: 0.12rem 0.6rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 179, 71, 0.9);
+  background:
+    radial-gradient(circle at top, rgba(255, 179, 71, 0.32), transparent 70%),
+    rgba(17, 9, 2, 0.96);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--accent-2);
+}
+
+/* bonus strip */
+
+#view-metashop .metashop-card-bonus {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at left, rgba(41, 224, 255, 0.26), transparent 70%),
+    rgba(4, 7, 25, 0.96);
+  border: 1px solid rgba(186, 204, 255, 0.7);
+  font-size: 0.78rem;
+}
+
+#view-metashop .bonus-label {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.68rem;
+  color: var(--chip-text-muted);
+}
+
+#view-metashop .bonus-value {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* When cards are "maxed" you can add .is-maxed from JS later */
+#view-metashop .metashop-card.is-maxed .metashop-card-bonus {
+  border-color: var(--good);
+  box-shadow: 0 0 18px rgba(53, 227, 155, 0.6);
+}
+
+/* CTA button at bottom of card */
+
+#view-metashop .metashop-card-body .metashop-buy {
+  margin-top: 0.35rem;
+}
+
+/* card hover */
+
+#view-metashop .metashop-card {
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+    border-color var(--transition-fast), filter var(--transition-fast);
+}
+
+#view-metashop .metashop-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.95);
+  border-color: var(--border-strong);
+  filter: saturate(1.05);
+}
+
+/* ========================
+   FOOTER
+   ======================== */
+
+#view-metashop .metashop-footer {
+  margin-top: 0.5rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: 16px;
+  border: 1px dashed var(--border-subtle);
+  background: rgba(4, 7, 23, 0.93);
+}
+
+#view-metashop .metashop-footer-text {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--chip-text-muted);
+}
+
+/* ========================
+   RESPONSIVE
+   ======================== */
+
+@media (max-width: 720px) {
+  #view-metashop .rf-view-inner.metashop {
+    padding: 1.25rem 1rem 2.5rem;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  #view-metashop .metashop-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  #view-metashop .metashop-header-right {
+    align-items: stretch;
+  }
+
+  #view-metashop .metashop-pill-row {
+    justify-content: flex-start;
+  }
+}
+/* When card has at least 1 rank */
+#view-metashop .metashop-card.metashop-card--active .metashop-card-bonus {
+  border-color: var(--good);
+  box-shadow: 0 0 16px rgba(53, 227, 155, 0.45);
+}
+
+/* When card is affordable, give button a little “ready” glow */
+#view-metashop .metashop-card.metashop-card--affordable .metashop-buy {
+  box-shadow: 0 0 0 1px rgba(149, 246, 255, 0.7),
+              0 0 22px rgba(149, 246, 255, 0.9);
+}
+
+/* Disabled button look */
+#view-metashop .btn-primary.is-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(0.2) saturate(0.6);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.7);
+}
+
+/* Shake when you can't afford */
+#view-metashop .metashop-card.metashop-card--shake {
+  animation: ms-card-shake 0.18s linear;
+}
+
+@keyframes ms-card-shake {
+  0%   { transform: translateX(0); }
+  25%  { transform: translateX(-3px); }
+  50%  { transform: translateX(3px); }
+  75%  { transform: translateX(-2px); }
+  100% { transform: translateX(0); }
+}
+
+</style>

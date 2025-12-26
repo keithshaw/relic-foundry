@@ -1,0 +1,84 @@
+<header class="rf-topbar">
+  <div class="rf-topbar-left">
+    <div class="rf-topbar-timer-wrapper">
+      <span class="topbar-chip topbar-chip--runtime" id="topbar-timer-chip">
+        <span class="chip-value" id="topbar-runtime">00:00:00</span>
+      </span>
+    </div>
+    <div class="topbar-metrics">
+      <span class="topbar-chip topbar-chip--depth">
+        <span class="chip-glyph chip-glyph--icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#icon-depth"></use>
+          </svg>
+        </span>
+        <span class="chip-label">Depth</span>
+        <span class="chip-value" id="topbar-depth">0</span>
+      </span>
+
+      <span class="topbar-chip topbar-chip--rolls">
+        <span class="chip-glyph chip-glyph--icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#icon-rolls"></use>
+          </svg>
+        </span>
+        <span class="chip-label">Rolls</span>
+        <span class="chip-value" id="topbar-rolls">200</span>
+      </span>
+
+      <span class="topbar-chip topbar-chip--echo">
+        <span class="chip-glyph chip-glyph--icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#icon-echo"></use>
+          </svg>
+        </span>
+        <span class="chip-label">Echo</span>
+        <span class="chip-value" id="topbar-echo">0/40</span>
+      </span>
+
+      <span class="topbar-chip topbar-chip--orbs">
+        <span class="chip-glyph chip-glyph--icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#icon-orbs"></use>
+          </svg>
+        </span>
+        <span class="chip-label">Orbs</span>
+        <span class="chip-value" id="label-orbs">0</span>
+      </span>
+
+      <span class="topbar-chip topbar-chip--charge">
+        <span class="chip-glyph chip-glyph--icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#icon-charge"></use>
+          </svg>
+        </span>
+        <span class="chip-label">Charge</span>
+        <span class="chip-value" id="topbar-orb-charge">0%</span>
+      </span>
+
+      <span class="topbar-chip topbar-chip--stats">
+        <span class="chip-glyph chip-glyph--icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#icon-stats"></use>
+          </svg>
+        </span>
+        <span class="chip-label">Stats</span>
+        <span class="chip-value" id="topbar-stats">0</span>
+      </span>
+    </div>
+  </div>
+
+  <div class="rf-topbar-right">
+    <button
+      class="chip chip-outline topbar-settings"
+      id="btn-open-settings"
+      type="button"
+      aria-label="Settings"
+    >
+      ⚙
+    </button>
+  </div>
+
+  <!-- legacy hook so old code writing to label-heat doesn’t explode -->
+  <span id="label-heat" hidden>0</span>
+</header>

@@ -1,0 +1,94 @@
+<!-- partials/view-title.html -->
+<section class="rf-view rf-view--active rf-view--title" id="view-title">
+
+  <div class="rf-view-inner rf-title-shell">
+    <div class="rf-title-card card">
+
+      <!-- Main title / branding -->
+      <header class="rf-title-header">
+        <div class="rf-title-logo">
+          <span class="rf-title-name">Relic Foundry</span>
+        </div>
+        <p class="rf-title-tagline">How deep can you go?</p>
+      </header>
+
+      <!-- Body -->
+      <div class="rf-title-body">
+
+        <!-- First-time vs post-prestige copy blocks -->
+        <div class="rf-title-copy">
+          <!-- Shown when you have NOT prestiged yet -->
+          <div id="title-copy-first-run">
+            <h2 class="rf-title-subtitle">Complete your first echo dive</h2>
+            <p>Ascend at level 25 or above to unlock the Ascension shop.</p>
+          </div>
+
+          <!-- Shown when you HAVE prestiged -->
+          <div id="title-copy-post-prestige" class="is-hidden">
+            <p class="rf-title-subtitle">Return with a bound relic</p>
+          </div>
+        </div>
+          <button
+            id="btn-title-start"
+            class="btn btn-primary rf-title-btn-main is-hidden"
+            type="button"
+          >
+            Begin New Run
+          </button>
+
+          <button
+            id="btn-title-continue"
+            class="btn btn-ghost rf-title-btn-continue is-hidden"
+            type="button"
+          >
+            Continue Run
+          </button>
+        <!-- Embedded Title Inventory (kept as its own partial file) -->
+        <div class="rf-title-inventory-embed" id="title-inventory-embed">
+          <div data-include="partials/view-title-inventory.html"></div>
+        </div>
+
+        <!-- CTAs -->
+        <div class="rf-title-actions">
+
+
+          <button
+            id="btn-title-meta-shop"
+            class="btn btn-ghost rf-title-btn-meta is-hidden"
+            type="button"
+          >
+            Ascension Shop
+          </button>
+
+          <div class="rf-title-status">
+            <div class="rf-title-status-pill">
+              <span class="rf-title-status-label">Highest Depth</span>
+              <span class="rf-title-status-value" id="title-best-depth">0</span>
+            </div>
+
+            <div class="rf-title-status-pill">
+              <span class="rf-title-status-label">Shards</span>
+              <span class="rf-title-status-value" id="title-meta-total">0</span>
+            </div>
+
+            <div class="rf-title-status-pill" id="title-prestige-hint">
+              <span class="rf-title-status-label">Ascension</span>
+              <span class="rf-title-status-value">Unawakened</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <button
+        id="btn-title-clear-save"
+        class="btn btn-ghost rf-title-btn-clear is-hidden"
+        type="button"
+      >
+        Clear Save
+      </button>
+
+    </div>
+  </div>
+</section>
+

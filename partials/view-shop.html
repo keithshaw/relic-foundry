@@ -1,0 +1,115 @@
+<section class="rf-view" id="view-shop">
+  <div class="rf-view-inner">
+
+    <!-- SHOP HEADER -->
+    <header class="card shop-header">
+      <div class="stash-title">Shop</div>
+    <div class="orb-subtabs">
+      <button id="tab-orb2" class="chip chip">Forge</button>
+      <button class="chip chip-strong">Orbcraft shop</button>
+    </div>
+      <div class="shop-header-currencies">
+        <div class="chip chip-strong shop-currency">
+          <span class="shop-currency-label">Rolls</span>
+          <span class="shop-currency-value" id="shop-scrap-amount">0</span>
+        </div>
+        <div class="chip chip-strong shop-currency">
+          <span class="shop-currency-label">Orbs</span>
+          <span class="shop-currency-value" id="shop-orb-amount">0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- SHOP INVENTORY: ONE ROW OF 4 ITEMS -->
+    <section class="card shop-items">
+
+      <div class="shop-grid">
+        <!-- SLOT 0 -->
+        <article class="shop-item" data-slot="0">
+          <div class="shop-item-icon" id="shop-item-icon-0"></div>
+          <h3 class="shop-item-name" id="shop-item-name-0">50 Rolls</h3>
+          <div class="shop-item-meta">
+            <span class="shop-item-cost">
+              Cost:
+              <span id="shop-item-cost-0">2</span>
+              <span class="shop-item-currency">Orb</span>
+            </span>
+            <span class="shop-item-stock" id="shop-item-stock-0">
+              Stock: ∞
+            </span>
+          </div>
+          <button class="btn btn-small shop-item-buy" data-slot="0">
+            Buy
+          </button>
+        </article>
+
+        <!-- SLOT 1 -->
+        <article class="shop-item" data-slot="1">
+          <div class="shop-item-icon" id="shop-item-icon-1"></div>
+          <h3 class="shop-item-name" id="shop-item-name-1">1 Orb</h3>
+          <div class="shop-item-meta">
+            <span class="shop-item-cost">
+              Cost:
+              <span id="shop-item-cost-1">1000</span>
+              <span class="shop-item-currency">Rolls</span>
+            </span>
+            <span class="shop-item-stock" id="shop-item-stock-1">
+              Stock: ∞
+            </span>
+          </div>
+          <button class="btn btn-small shop-item-buy" data-slot="1">
+            Buy
+          </button>
+        </article>
+
+
+        <!-- SLOT 2 -->
+        <article class="shop-item" data-slot="2">
+          <div class="shop-item-icon" id="shop-item-icon-2"></div>
+          <h3 class="shop-item-name" id="shop-item-name-2">10 Orbs</h3>
+          <div class="shop-item-meta">
+            <span class="shop-item-cost">
+              Cost:
+              <span id="shop-item-cost-2">10000</span>
+              <span class="shop-item-currency">Rolls</span>
+            </span>
+            <span class="shop-item-stock" id="shop-item-stock-2">
+              Stock: ∞
+            </span>
+          </div>
+					 <button class="btn btn-small shop-item-buy" data-slot="2">
+					  Buy
+					</button>
+
+        </article>
+
+      <article class="shop-item" data-slot="3">
+          <div class="shop-item-icon" id="shop-item-icon-3"></div>
+          <h3 class="shop-item-name" id="shop-item-name-3">5000 Rolls</h3>
+          <div class="shop-item-meta">
+            <span class="shop-item-cost">
+              Cost:
+              <span id="shop-item-cost-3">200</span>
+              <span class="shop-item-currency">Orbs</span>
+            </span>
+            <span class="shop-item-stock" id="shop-item-stock-3">
+              Stock: ∞
+            </span>
+          </div>
+					 <button class="btn btn-small shop-item-buy" data-slot="3">
+					  Buy
+					</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- SHOP FOOTER / LOG -->
+    <section class="card shop-footer">
+      <div class="shop-log-wrap">
+        <div class="shop-log-label">LOG</div>
+        <pre class="shop-log" id="shop-log"></pre>
+      </div>
+    </section>
+
+  </div>
+</section>

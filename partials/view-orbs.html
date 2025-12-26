@@ -1,0 +1,97 @@
+<section class="rf-view" id="view-orbs">
+  <section class="card">
+    <div class="stash-header">
+      <div class="stash-title">Orb Forge</div>
+    </div>
+
+    <div class="orb-subtabs">
+      <button id="orb-forge-btn" class="chip chip-strong">Forge</button>
+      <button id="orb-shop-btn" class="chip chip">Orbcraft shop</button>
+      <button id="orb-hellforge-btn" class="chip chip">Hell Forge</button>
+      
+    </div>
+
+    <!-- =========================
+         PANEL: ORB FORGE (existing)
+         ========================= -->
+    <div class="orb-panel" id="orb-panel-forge">
+      <div class="combat-section">
+        <div id="orb-summary-dup" class="combat-summary"></div>
+
+        <div class="orb-layout">
+          <!-- Left: target picker -->
+          <div class="orb-target-panel">
+            <label for="orb-target-select" class="orb-target-label">
+              Forge target
+            </label>
+            <p class="orb-target-hint">
+              Choose a relic to infuse with Echo Orbs.
+            </p>
+            <select id="orb-target-select"></select>
+            <div id="orb-select-backdrop" class="orb-backdrop"></div>
+          </div>
+
+          <!-- Right: selected item card -->
+          <div class="orb-item-panel" id="orb-item-panel">
+            <header class="orb-item-header">
+              <div class="orb-item-icon" id="orb-target-icon"></div>
+              <div class="orb-item-text">
+                <div class="orb-item-name" id="orb-target-name">
+                  No target selected
+                </div>
+                <div class="orb-item-meta" id="orb-target-meta">
+                  Select a relic on the left to see its details.
+                </div>
+              </div>
+            </header>
+
+            <div class="orb-item-stats">
+              <div class="orb-stat-pill orb-stat-pill--str">
+                <span class="orb-stat-label">STR</span>
+                <span class="orb-stat-value" id="orb-stat-str">0</span>
+              </div>
+              <div class="orb-stat-pill orb-stat-pill--dex">
+                <span class="orb-stat-label">DEX</span>
+                <span class="orb-stat-value" id="orb-stat-dex">0</span>
+              </div>
+              <div class="orb-stat-pill orb-stat-pill--agi">
+                <span class="orb-stat-label">AGI</span>
+                <span class="orb-stat-value" id="orb-stat-agi">0</span>
+              </div>
+              <div class="orb-stat-pill orb-stat-pill--int">
+                <span class="orb-stat-label">INT</span>
+                <span class="orb-stat-value" id="orb-stat-int">0</span>
+              </div>
+            </div>
+
+            <div class="orb-item-footer">
+              <div class="orb-infusions">
+                <span class="orb-infusions-label">Infusions</span>
+                <span class="orb-infusions-value" id="orb-target-infusions">–</span>
+              </div>
+              <div class="orb-cost">
+                <span class="orb-cost-label">Next cost</span>
+                <span class="orb-cost-value" id="orb-target-cost">–</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="orb-item-action">
+          <button class="btn btn-primary" id="btn-use-orb-current-dup" disabled>
+            No orb available
+          </button>
+        </div>
+
+        <pre id="orb-lines-dup" class="combat-log"></pre>
+      </div>
+    </div>
+
+    <!-- =========================
+         PANEL: HELL FORGE (injected)
+         ========================= -->
+    <div class="orb-panel hidden" id="orb-panel-hellforge">
+      <!-- rf-hellforge.js injects UI here -->
+    </div>
+  </section>
+</section>

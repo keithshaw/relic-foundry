@@ -1,0 +1,161 @@
+<section class="rf-view" id="view-pres">
+  <div class="rf-view-inner">
+    <div class="pres-shell">
+
+      <div class="pres-card">
+        <!-- Header -->
+        <header class="pres-header">
+          <div class="pres-header-main">
+            <h2 class="pres-title">Echo Ascension</h2>
+            <p class="pres-subtitle">
+              You’ve reached depth <span id="pres-depth-val">25</span>.  
+              You can now ascend for Ascension Shards.
+            </p>
+          </div>
+
+          <button
+            id="btn-pres-close"
+            class="pres-close-btn"
+            aria-label="Close"
+          >✕</button>
+        </header>
+
+
+        <!-- Pill Row -->
+        <div class="pres-meta-row">
+          <div class="pres-pill">
+            <span class="pres-pill-label">Depth</span>
+            <span class="pres-pill-value" id="pres-depth-val-inline">25</span>
+          </div>
+
+          <div class="pres-pill pres-pill--meta">
+            <span class="pres-pill-label">Shards</span>
+            <span class="pres-pill-value" id="pres-meta-gain">1</span>
+          </div>
+        </div>
+
+
+        <div class="pres-body">
+
+          <!-- Congrats -->
+          <section class="pres-box pres-box--highlight">
+            <h3 class="pres-box-title">Ascension unlocked!</h3>
+            <p class="pres-box-text">
+              You’ve pushed this relic run deep enough to imprint it into the Echo.
+            </p>
+            <p class="pres-box-text">
+              If you ascend now, you’ll gain
+              <strong><span id="pres-meta-gain-inline">1</span> Shards</strong>.
+            </p>
+          </section>
+
+
+          <!-- What ascension does -->
+          <section class="pres-box">
+            <h3 class="pres-box-title">What does ascension do?</h3>
+            <ul class="pres-list">
+              <li>You <strong>reset your run</strong> back to the start.You <strong>lose all rolls, echo XP, and orbs</strong>.</li>
+              <li>You <strong>keep only select item(s)</strong>.</li>
+            </ul>
+          </section>
+
+
+          <!-- Meta formula -->
+<!--           <section class="pres-box">
+            <h3 class="pres-box-title">How much meta currency do I get?</h3>
+
+            <p class="pres-box-text">
+              Ascension yield is based on your <strong>max depth this run</strong>.
+            </p>
+
+            <p class="pres-box-text">
+              At <strong>depth 25</strong>, you get <strong>1 meta currency</strong>.  
+              Every depth beyond 25 gives <strong>+1 meta</strong>.
+            </p>
+            <p class="pres-box-text pres-box-text--inline">
+              Current depth: <strong><span id="pres-depth-val-inline">25</span></strong><br>
+              Meta gain now: <strong><span id="pres-meta-gain-inline">1</span></strong>
+            </p>
+          </section> -->
+
+
+          <!-- Choose relic -->
+<section class="pres-box">
+  <h3 class="pres-box-title">Choose relics to carry forward</h3>
+  <p class="pres-box-text">
+    Choose from your currently equipped relics. The first relic is always available;
+    a second relic unlocks at <strong>depth 50+</strong>.
+  </p>
+
+  <!-- Primary keep (always available) -->
+  <label class="pres-keep-label" for="pres-keep-select">
+    Primary relic to keep:
+  </label>
+
+  <select id="pres-keep-select" class="pres-keep-select">
+    <option value="" disabled selected>Choose an equipped relic…</option>
+  </select>
+
+  <div class="pres-warning">
+    This choice is <strong>required</strong> and permanent for this ascension.
+  </div>
+
+  <!-- Second keep (depth 50+) -->
+  <div class="pres-keep-2-block is-locked" id="pres-keep-2-block">
+    <label class="pres-keep-label" for="pres-keep-select-2">
+      Second relic (depth 75+):
+    </label>
+
+    <select
+      id="pres-keep-select-2"
+      class="pres-keep-select pres-keep-select--secondary"
+      disabled
+    >
+      <option value="" disabled selected>
+        Reach depth 75 to recover a second relic…
+      </option>
+    </select>
+
+    <p class="pres-box-text pres-box-text--hint" id="pres-keep-2-hint">
+      Unlocks at <strong>depth 75</strong>. Optional, but must be different from your first relic.
+    </p>
+  </div>
+</section>
+
+
+
+
+          <!-- Actions -->
+          <div class="pres-actions">
+            <button
+              id="btn-pres-confirm"
+              class="btn-pres-primary"
+              type="button"
+              disabled
+            >
+              Ascend & Reset Run
+            </button>
+
+            <button
+              id="btn-pres-later"
+              class="btn-pres-secondary"
+              type="button"
+            >
+              Not yet, keep diving
+            </button>
+          </div>
+
+
+          <!-- Footer -->
+          <p class="pres-footer">
+            After you ascend, you will be taken to the <strong>Title</strong> screen 
+            where you can spend meta currency and begin a new run.
+          </p>
+
+        </div><!-- /pres-body -->
+
+      </div><!-- /pres-card -->
+
+    </div><!-- /pres-shell -->
+  </div>
+</section>

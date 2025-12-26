@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <style>
+    /* critical splash css so it appears instantly */
+    .rf-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+      display: flex;
+      padding:
+        calc(16px + env(safe-area-inset-top))
+        calc(16px + env(safe-area-inset-right))
+        calc(16px + env(safe-area-inset-bottom))
+        calc(16px + env(safe-area-inset-left));
+      background: radial-gradient(1200px 800px at 50% 30%, rgba(255,255,255,0.08), rgba(0,0,0,0.92));
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .rf-splash.is-hidden { display: none; }
+    body.rf-splash-open { overflow: hidden; }
+  </style>
+  <link rel="icon" href="data:,">
+
+  <meta charset="UTF-8" />
+  <title>Relic Foundry</title>
+<meta name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+
+  <link rel="stylesheet" href="styles.css" />
+
+<!-- iOS full-screen / standalone mode -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Relic Foundry">
+
+<!-- Home screen icon for iOS (use whatever icon you have) -->
+<link rel="apple-touch-icon" href="/icon-192.png">
+
+<!-- PWA manifest -->
+<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+</head>
+
+<body class="theme-cosmic">
+  <!-- SPLASH: render immediately (not in a partial) -->
+  <div class="rf-splash" id="title-splash" role="button" aria-label="Enter Relic Foundry" tabindex="0">
+    <div class="rf-splash-inner">
+      <div class="rf-splash-brand">
+      </div>
+
+      <div class="rf-splash-hero" aria-hidden="true">
+        <div class="rf-splash-hero-img"></div>
+      </div>
+
+      <div class="rf-splash-foot">
+        <span class="rf-splash-hint">Click / Tap anywhere</span>
+      </div>
+    </div>
+  </div>
+  <script src="helpers/rf-splash.js"></script>
+  <script>
+  // Make sure splash is visible BEFORE any heavy work starts
+  (function () {
+    const splash = document.getElementById('title-splash');
+    if (!splash) return;
+    document.body.classList.add('rf-splash-open');
+    splash.classList.remove('is-hidden'); // in case you accidentally left it on
+  })();
+</script>
+
+  <!-- Cosmic Forge HUD icons sprite -->
+  <svg aria-hidden="true" style="position:absolute; width:0; height:0; overflow:hidden;">
+    <defs>
+      <!-- Depth: twisted helix / chain -->
+      <symbol id="icon-depth" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M7 4c2.5 0 3.5 1.5 5 4s2.5 4 5 4" />
+          <path d="M7 12c2.5 0 3.5 1.5 5 4s2.5 4 5 4" opacity="0.9" />
+          <path d="M7 4v4M7 12v4" />
+          <path d="M17 8v4M17 16v4" />
+        </g>
+      </symbol>
+
+      <!-- Rolls: cosmic die -->
+      <symbol id="icon-rolls" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+          <path d="M6 8.5L12 4l6 4.5v7L12 20l-6-4.5z" />
+          <path d="M6 8.5L12 13l6-4.5" opacity="0.9" />
+          <circle cx="12" cy="8.7" r="0.9" />
+          <circle cx="9" cy="12.4" r="0.9" />
+          <circle cx="15" cy="12.4" r="0.9" />
+        </g>
+      </symbol>
+
+      <!-- Echo: spiral -->
+      <symbol id="icon-echo" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M12 5.2a6.8 6.8 0 1 0 6.8 6.8" opacity="0.7" />
+          <path d="M12 8.2a3.8 3.8 0 1 0 3.8 3.8" opacity="0.9" />
+          <path d="M12 11.4a0.8 0.8 0 1 0 .8.8" />
+        </g>
+      </symbol>
+
+      <!-- Orbs: ring + core -->
+      <symbol id="icon-orbs" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.6">
+          <circle cx="12" cy="12" r="6.2" opacity="0.85" />
+          <circle cx="12" cy="12" r="2.1" />
+        </g>
+      </symbol>
+
+      <!-- Charge: bolt -->
+      <symbol id="icon-charge" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 4L7 13h4l-1 7 6-10h-4l3-6z" />
+        </g>
+      </symbol>
+
+      <!-- Stats: 4-point star / spread -->
+      <symbol id="icon-stats" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 4v4.2M12 15.8V20" />
+          <path d="M4 12h4.2M15.8 12H20" />
+          <path d="M8.4 8.4L10.5 10.5M13.5 13.5l2.1 2.1" opacity="0.85" />
+          <circle cx="12" cy="12" r="2.1" />
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="app">
+    
+
+    <!-- PARTIALS -->
+    <div data-include="partials/view-title.html"></div>
+
+    <div data-include="partials/view-metashop.html"></div>
+
+    <div data-include="partials/topbar.html"></div>
+    <div data-include="partials/settings.html"></div>
+    <div data-include="partials/view-shop.html"></div>
+
+    <div data-include="partials/view-roller.html"></div>
+    <div data-include="partials/view-stash.html"></div>
+    <div data-include="partials/view-loadout.html"></div>
+    <div data-include="partials/view-combat.html"></div>
+    <div data-include="partials/view-orbs.html"></div>
+    <div data-include="partials/view-skilltree.html"></div>
+    <div data-include="partials/view-pres.html"></div>
+
+
+    <div data-include="partials/loadout-picker.html"></div>
+
+    <div data-include="partials/bottom-nav.html"></div>
+  </div>
+
+  <script>
+    // ----------------------------------------
+    // Load HTML partials into the page
+    // ----------------------------------------
+    // async function loadPartials() {
+    //   const includes = [...document.querySelectorAll("[data-include]")];
+
+    //   for (const el of includes) {
+    //     const file = el.dataset.include;
+
+    //     try {
+    //       const resp = await fetch(file);
+    //       const html = await resp.text();
+
+    //       // Insert the partial *before* the placeholder, then remove placeholder
+    //       el.insertAdjacentHTML("beforebegin", html);
+    //       el.remove();
+    //     } catch (e) {
+    //       console.error("Partial failed:", file, e);
+    //     }
+    //   }
+    // }
+async function loadPartials() {
+  // Keep looping until no placeholders remain (handles nested includes)
+  while (true) {
+    const includes = [...document.querySelectorAll("[data-include]")];
+    if (includes.length === 0) break;
+
+    for (const el of includes) {
+      const file = el.dataset.include;
+      try {
+        const resp = await fetch(file);
+        const html = await resp.text();
+
+        // Insert the partial *before* the placeholder, then remove placeholder
+        el.insertAdjacentHTML("beforebegin", html);
+        el.remove();
+      } catch (e) {
+        console.error("Partial failed:", file, e);
+        // Remove the placeholder so we don't infinite-loop on a broken include
+        el.remove();
+      }
+    }
+  }
+}
+
+    // ----------------------------------------
+    // Bottom tab navigation (independent of game code)
+    // ----------------------------------------
+    function setupTabs() {
+      const mapping = {
+        "tab-roller": "view-roller",
+        "tab-stash": "view-stash",
+        "tab-loadout": "view-loadout",
+        "tab-combat": "view-combat",
+        "tab-orbs": "view-orbs",
+        "tab-skilltree": "view-skilltree"
+      };
+
+      function activate(tabId) {
+        const viewId = mapping[tabId];
+        if (!viewId) return;
+
+        // Deactivate all
+        document.querySelectorAll(".rf-tab").forEach(t => {
+          t.classList.remove("rf-tab--active");
+        });
+        document.querySelectorAll(".rf-view").forEach(v => {
+          v.classList.remove("rf-view--active");
+        });
+
+        // Activate chosen
+        const tab = document.getElementById(tabId);
+        const view = document.getElementById(viewId);
+        if (tab) tab.classList.add("rf-tab--active");
+        if (view) view.classList.add("rf-view--active");
+// 🔽 NEW: reset page scroll whenever we change views
+    const root = document.scrollingElement || document.documentElement;
+
+    if (root) root.scrollTop = 0;
+    if (document.body) document.body.scrollTop = 0;
+
+    // Also tell the window to jump to top (covers iOS oddities)
+    window.scrollTo({ top: 75, behavior: 'auto' });
+    // If you ever want smooth scrolling instead:
+    // window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }
+
+      // Wire click handlers
+      Object.keys(mapping).forEach(tabId => {
+        const tab = document.getElementById(tabId);
+        if (!tab) return;
+        tab.addEventListener("click", () => activate(tabId));
+      });
+
+      // Ensure a sane default
+      activate("tab-roller");
+    }
+
+    // ----------------------------------------
+    // Boot sequence
+    // ----------------------------------------
+async function startApp() {
+  // ✅ Give the browser a chance to paint the splash first
+  await new Promise(requestAnimationFrame);
+  await new Promise(requestAnimationFrame);
+
+  // 1) Build DOM from partials
+  await loadPartials();
+
+  // 2) Now that bottom nav + views exist, wire tabs
+  setupTabs();
+
+      // 3) Load game modules in order
+      // const modules = [
+      //   "helpers/rf-save.js",     // ← MUST BE FIRST
+      //   "rf-core.js",
+
+      //   "helpers/rf-title-inventory.js",
+      //   "helpers/rf-metashop.js",
+      //   "helpers/rf-combat-sets.js",
+      //   "helpers/rf-stash-view.js",
+      //   "helpers/rf-tuning-ui.js",
+      //   "helpers/rf-loadout-picker.js",
+      //   "helpers/rf-economy.js",
+      //   "rf-items.js",
+      //   "rf-icons.js",
+      //   "rf-dom.js",
+      //   "rf-render.js",
+      //   "rf-combat.js",
+      //   "rf-orbs.js",
+      //   "rf-echo.js",
+      //   "rf-skilltree.js",
+      //   "rf-game.js",
+      //     "helpers/rf-title-log.js",   // 👈 add this before topbar
+      //   "/helpers/rf-topbar.js",
+      //   "/helpers/rf-runstats.js"
+      // ];
+      const modules = [
+  "helpers/rf-save.js",
+
+  "rf-core.js",
+
+  // helpers that define UI & systems first
+  "rf-items.js",
+  "rf-icons.js",
+  "rf-dom.js",
+  "rf-render.js",
+
+  // topbar BEFORE runstats
+  "/helpers/rf-topbar.js",
+
+  // 🔽 MOVE THIS UP
+  "/helpers/rf-runstats.js",
+
+  // rest of helpers
+  "helpers/rf-title-inventory.js",
+  "helpers/rf-tutorial.js",
+  "helpers/rf-metashop.js",
+  "helpers/rf-combat-sets.js",
+  "helpers/rf-stash-view.js",
+  "helpers/rf-tuning-ui.js",
+  "helpers/rf-loadout-picker.js",
+  "helpers/rf-economy.js",
+  "helpers/rf-toasts.js",
+  "helpers/rf-hellforge.js",
+
+
+
+  // core gameplay LAST
+  "rf-combat.js",
+  "rf-orbs.js",
+  "rf-echo.js",
+  "rf-skilltree.js",
+  "rf-game.js"
+
+];
+
+
+      for (const src of modules) {
+        await new Promise(resolve => {
+          const s = document.createElement("script");
+          s.src = src + "?v=" + Date.now(); // cache-buster
+          s.onload = resolve;
+          document.body.appendChild(s);
+        });
+      }
+
+      // 4) Decorate title changelog once all modules exist
+      if (window.RF && typeof RF.initTitleLog === "function") {
+        RF.initTitleLog();
+      }
+
+      document.dispatchEvent(new Event("DOMContentLoaded"));
+      window.dispatchEvent(new Event("load"));
+    }
+
+    startApp();
+  </script>
+</body>
+</html>

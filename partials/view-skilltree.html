@@ -1,0 +1,349 @@
+<section class="rf-view" id="view-skilltree">
+  <section class="card">
+
+    <div class="skilltree-header">
+      <div class="skilltree-title">Echo Mastery</div>
+      <div class="skill-points-pill">
+        Skill points: <span id="skill-points">0</span>
+      </div>
+    </div>
+
+    <div class="skilltree-tabs" id="skilltree-tabs">
+      <button class="skilltree-tab is-active" data-branch-target="forge">
+        Forge
+      </button>
+      <button class="skilltree-tab" data-branch-target="combat">
+        Combat
+      </button>
+      <button class="skilltree-tab" data-branch-target="economy">
+        Economy
+      </button>
+    </div>
+
+    <!-- Small mobile hint -->
+    <div class="skilltree-hint">
+      Tap to buy (Cost: 50 Rolls) • Long-press to preview
+    </div>
+
+    <!-- Main tree container: JS + layout both hook here -->
+    <div id="skilltree-container" class="skilltree-branches">
+      <!-- =========================
+           FORGE BRANCH
+           ========================= -->
+      <div class="skilltree-branch skilltree-branch--forge">
+        <div class="skill-branch-title">Forge</div>
+
+        <div class="skill-branch-root-row">
+          <button class="skill-node skill-node--active"
+                  data-branch="forge" data-skill-id="forge-core">
+            <span class="skill-node-circle"></span>
+            <span class="skill-node-label">Forge Core</span>
+          </button>
+        </div>
+
+        <div class="skill-branch-track-row">
+          <!-- Orb POWER -->
+          <div class="skill-branch-column">
+            <div class="skill-branch-column-title">Orb Power</div>
+
+            <button class="skill-node skill-node--locked"
+                    data-skill-id="forge-precision-1">
+              <span class="skill-node-circle"></span>
+              <span class="skill-node-label">Amplified Infusion</span>
+            </button>
+
+            <button class="skill-node skill-node--locked"
+                    data-skill-id="forge-precision-2">
+              <span class="skill-node-circle"></span>
+              <span class="skill-node-label">Controlled Infusion</span>
+            </button>
+
+            <button class="skill-node skill-node--locked"
+                    data-skill-id="forge-perfect">
+              <span class="skill-node-circle"></span>
+              <span class="skill-node-label">Perfect Infusion</span>
+            </button>
+          </div>
+
+          <!-- Orb TYPES -->
+          <div class="skill-branch-column">
+            <div class="skill-branch-column-title">Orb Types</div>
+
+            <button class="skill-node skill-node--locked"
+                    data-skill-id="forge-materia-1">
+              <span class="skill-node-circle"></span>
+              <span class="skill-node-label">Essence Shaper</span>
+            </button>
+
+            <button class="skill-node skill-node--locked"
+                    data-skill-id="forge-materia-2">
+              <span class="skill-node-circle"></span>
+              <span class="skill-node-label">Aspect Shaper</span>
+            </button>
+
+            <button class="skill-node skill-node--locked"
+                    data-skill-id="forge-conductor">
+              <span class="skill-node-circle"></span>
+              <span class="skill-node-label">Shift Architect</span>
+            </button>
+          </div>
+
+          <!-- Orb INCOME -->
+          <div class="skill-branch-column">
+            <div class="skill-branch-column-title">Orb Income</div>
+
+            <button class="skill-node skill-node--locked"
+                    data-skill-id="forge-elevate-1">
+              <span class="skill-node-circle"></span>
+              <span class="skill-node-label">Charge Conduit</span>
+            </button>
+
+            <button class="skill-node skill-node--locked"
+                    data-skill-id="forge-elevate-2">
+              <span class="skill-node-circle"></span>
+              <span class="skill-node-label">Salvage Siphon</span>
+            </button>
+
+            <button class="skill-node skill-node--locked"
+                    data-skill-id="forge-echo-forge">
+              <span class="skill-node-circle"></span>
+              <span class="skill-node-label">Echo Miner</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Forge Paragon (infinite node) -->
+        <div class="skill-branch-paragon-row">
+          <button class="skill-node skill-node--locked"
+                  data-skill-id="forge-paragon">
+            <span class="skill-node-circle"></span>
+            <span class="skill-node-label">
+              Matrix
+              <span class="skill-node-rank" data-skill-rank="forge-paragon"></span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- =========================
+           COMBAT BRANCH
+           ========================= -->
+      <div class="skilltree-branch skilltree-branch--combat">
+        <div class="skill-branch-title">Combat</div>
+
+        <div class="skill-branch-root-row">
+          <button class="skill-node skill-node--active"
+                  data-branch="combat" data-skill-id="combat-core">
+            <span class="skill-node-circle"></span>
+            <span class="skill-node-label">Echo Instinct</span>
+          </button>
+        </div>
+
+        <div class="skill-branch-track-row">
+          <!-- Material Sets -->
+          <div class="skill-branch-column">
+            <div class="skill-branch-column-title">Materials</div>
+
+            <button class="skill-node skill-node--locked"
+                    data-skill-id="combat-material-1">
+              <span class="skill-node-circle"></span>
+              <span class="skill-node-label">Material Synergy I</span>
+            </button>
+
+            <button class="skill-node skill-node--locked"
+                    data-skill-id="combat-material-2">
+              <span class="skill-node-circle"></span>
+              <span class="skill-node-label">Material Synergy II</span>
+            </button>
+
+            <button class="skill-node skill-node--locked"
+                    data-skill-id="combat-material-3">
+              <span class="skill-node-circle"></span>
+              <span class="skill-node-label">Material Synergy III</span>
+            </button>
+          </div>
+
+          <!-- Influence Sets -->
+          <div class="skill-branch-column">
+            <div class="skill-branch-column-title">Influence</div>
+
+            <button class="skill-node skill-node--locked"
+                    data-skill-id="combat-influence-1">
+              <span class="skill-node-circle"></span>
+              <span class="skill-node-label">Influence Attunement I</span>
+            </button>
+
+            <button class="skill-node skill-node--locked"
+                    data-skill-id="combat-influence-2">
+              <span class="skill-node-circle"></span>
+              <span class="skill-node-label">Influence Attunement II</span>
+            </button>
+
+            <button class="skill-node skill-node--locked"
+                    data-skill-id="combat-influence-3">
+              <span class="skill-node-circle"></span>
+              <span class="skill-node-label">Influence Attunement III</span>
+            </button>
+          </div>
+
+          <!-- Set Specialist -->
+          <div class="skill-branch-column">
+            <div class="skill-branch-column-title">Set Specialist</div>
+
+            <button class="skill-node skill-node--locked"
+                    data-skill-id="combat-specialist-1">
+              <span class="skill-node-circle"></span>
+              <span class="skill-node-label">Resonant Set</span>
+            </button>
+
+            <button class="skill-node skill-node--locked"
+                    data-skill-id="combat-specialist-2">
+              <span class="skill-node-circle"></span>
+              <span class="skill-node-label">Archetype Focus</span>
+            </button>
+
+            <button class="skill-node skill-node--locked"
+                    data-skill-id="combat-specialist-3">
+              <span class="skill-node-circle"></span>
+              <span class="skill-node-label">Echo Archetype</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Combat Paragon (infinite node) -->
+        <div class="skill-branch-paragon-row">
+          <button class="skill-node skill-node--locked"
+                  data-skill-id="combat-paragon">
+            <span class="skill-node-circle"></span>
+            <span class="skill-node-label">
+              Veteran
+              <span class="skill-node-rank" data-skill-rank="combat-paragon"></span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- =========================
+           ECONOMY BRANCH
+           ========================= -->
+      <div class="skilltree-branch skilltree-branch--economy">
+        <div class="skill-branch-title">Economy</div>
+
+        <div class="skill-branch-root-row">
+          <button class="skill-node skill-node--active"
+                  data-branch="economy" data-skill-id="eco-core">
+            <span class="skill-node-circle"></span>
+            <span class="skill-node-label">Foundation</span>
+          </button>
+        </div>
+
+        <div class="skill-branch-track-row">
+          <!-- Rolls -->
+          <div class="skill-branch-column">
+            <div class="skill-branch-column-title">Rolls</div>
+
+            <button class="skill-node skill-node--locked"
+                    data-skill-id="eco-rolls-1">
+              <span class="skill-node-circle"></span>
+              <span class="skill-node-label">Loaded Dice</span>
+            </button>
+
+            <button class="skill-node skill-node--locked"
+                    data-skill-id="eco-rolls-2">
+              <span class="skill-node-circle"></span>
+              <span class="skill-node-label">Deep Pockets</span>
+            </button>
+
+            <button class="skill-node skill-node--locked"
+                    data-skill-id="eco-rolls-keystone">
+              <span class="skill-node-circle"></span>
+              <span class="skill-node-label">Endless Stock</span>
+            </button>
+          </div>
+
+          <!-- Scrap -->
+          <div class="skill-branch-column">
+            <div class="skill-branch-column-title">Scrap</div>
+
+            <button class="skill-node skill-node--locked"
+                    data-skill-id="eco-scrap-1">
+              <span class="skill-node-circle"></span>
+              <span class="skill-node-label">Scrap Savant</span>
+            </button>
+
+            <button class="skill-node skill-node--locked"
+                    data-skill-id="eco-scrap-2">
+              <span class="skill-node-circle"></span>
+              <span class="skill-node-label">Echo Salvage</span>
+            </button>
+
+            <button class="skill-node skill-node--locked"
+                    data-skill-id="eco-scrap-keystone">
+              <span class="skill-node-circle"></span>
+              <span class="skill-node-label">Total Reclaim</span>
+            </button>
+          </div>
+
+          <!-- Orbcraft Store -->
+          <div class="skill-branch-column">
+            <div class="skill-branch-column-title">Orbcraft Store</div>
+
+            <button class="skill-node skill-node--locked"
+                    data-skill-id="eco-echo-1">
+              <span class="skill-node-circle"></span>
+              <span class="skill-node-label">Market License</span>
+            </button>
+
+            <button class="skill-node skill-node--locked"
+                    data-skill-id="eco-echo-2">
+              <span class="skill-node-circle"></span>
+              <span class="skill-node-label">Echo Collector's Permit</span>
+            </button>
+
+            <button class="skill-node skill-node--locked"
+                    data-skill-id="eco-echo-keystone">
+              <span class="skill-node-circle"></span>
+              <span class="skill-node-label">Celestial Contract</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Economy Paragon (infinite node) -->
+        <div class="skill-branch-paragon-row">
+          <button class="skill-node skill-node--locked"
+                  data-skill-id="eco-paragon">
+            <span class="skill-node-circle"></span>
+            <span class="skill-node-label">
+              Patronage
+              <span class="skill-node-rank" data-skill-rank="eco-paragon"></span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skill info bottom sheet (mobile friendly) -->
+    <div class="skill-info-panel" id="skill-info" aria-hidden="true">
+      <div class="skill-info-inner">
+        <div class="skill-info-header">
+          <div class="skill-info-title" id="skill-info-title">
+            Skill details
+          </div>
+          <button class="skill-info-close" id="skill-info-close" type="button" aria-label="Close skill details">
+            ×
+          </button>
+        </div>
+        <div class="skill-info-tags" id="skill-info-tags"></div>
+        <div class="skill-info-body" id="skill-info-body">
+          Long-press any node to preview its effects.
+        </div>
+      </div>
+    </div>
+
+    <div class="skilltree-footer">
+      <button class="btn btn-secondary skilltree-respec" id="btn-skill-respec">
+        Respec (costs 1000 rolls)
+      </button>
+    </div>
+  </section>
+</section>
